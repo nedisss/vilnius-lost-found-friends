@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All listing data goes through `src/lib/lf/store.ts` (demo data in browser storage); pages never touch storage directly. Why: this module is the single swap point for a database later.
+- Public listing fields live in `Listing`; contacts and exact locations live only in `ListingPrivate` and are read only by the owner and moderation views. Why: private details must never reach public pages.
+- Matching logic stays pure in `src/lib/lf/matching.ts` and caps confidence below 100. Why: a match is a suggestion, never proof.
