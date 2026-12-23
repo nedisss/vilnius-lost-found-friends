@@ -163,7 +163,16 @@ function ListingPage() {
                 </AlertDialog>
               </div>
             ) : (
-              <ContactDialog listing={listing} />
+              <>
+                <ContactDialog listing={listing} />
+                {listing.type === "found" && listing.status === "approved" ? (
+                  <Button asChild size="lg" variant="outline" className="w-full">
+                    <Link to="/siuntimas/naujas" search={{ listing: listing.id }}>
+                      Siųsti į užsienį
+                    </Link>
+                  </Button>
+                ) : null}
+              </>
             )}
             <div className="flex flex-wrap items-center justify-between gap-2">
               <Button variant="ghost" size="sm" onClick={copyLink}>
