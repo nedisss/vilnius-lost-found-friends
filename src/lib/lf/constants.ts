@@ -91,3 +91,73 @@ export function isColorId(v: string): v is ColorId {
 export function isDistrictId(v: string): v is DistrictId {
   return DISTRICTS.some((d) => d.id === v);
 }
+
+// ---- Second-hand marketplace (separate from lost and found) ----
+
+export const PRODUCT_CATEGORIES = [
+  { id: "elektronika", label: "Elektronika" },
+  { id: "baldai", label: "Baldai ir namai" },
+  { id: "drabuziai", label: "Drabužiai ir avalynė" },
+  { id: "knygos", label: "Knygos ir laisvalaikis" },
+  { id: "sportas", label: "Sportas ir dviračiai" },
+  { id: "vaikams", label: "Vaikams" },
+  { id: "kita", label: "Kita" },
+] as const;
+export type ProductCategoryId = (typeof PRODUCT_CATEGORIES)[number]["id"];
+
+export const CONDITIONS = [
+  { id: "nauja", label: "Nauja" },
+  { id: "kaip-nauja", label: "Kaip nauja" },
+  { id: "gera", label: "Geros būklės" },
+  { id: "naudota", label: "Naudota" },
+] as const;
+export type ConditionId = (typeof CONDITIONS)[number]["id"];
+
+export const PRODUCT_ORIGINS = [
+  { id: "own", label: "Daiktas yra mano nuosavybė" },
+  { id: "authorized", label: "Parduodu savininko pavedimu (turiu jo leidimą)" },
+  { id: "found_legal", label: "Daiktas buvo rastas, bet nuosavybę įgijau teisėtai" },
+] as const;
+export type ProductOriginId = (typeof PRODUCT_ORIGINS)[number]["id"];
+
+// ---- International returns: destination countries (shipping starts in Lithuania) ----
+
+export const COUNTRIES = [
+  { id: "LV", label: "Latvija" },
+  { id: "EE", label: "Estija" },
+  { id: "PL", label: "Lenkija" },
+  { id: "DE", label: "Vokietija" },
+  { id: "FI", label: "Suomija" },
+  { id: "SE", label: "Švedija" },
+  { id: "NO", label: "Norvegija" },
+  { id: "DK", label: "Danija" },
+  { id: "NL", label: "Nyderlandai" },
+  { id: "BE", label: "Belgija" },
+  { id: "FR", label: "Prancūzija" },
+  { id: "ES", label: "Ispanija" },
+  { id: "PT", label: "Portugalija" },
+  { id: "IT", label: "Italija" },
+  { id: "AT", label: "Austrija" },
+  { id: "CH", label: "Šveicarija" },
+  { id: "CZ", label: "Čekija" },
+  { id: "IE", label: "Airija" },
+  { id: "GB", label: "Jungtinė Karalystė" },
+  { id: "UA", label: "Ukraina" },
+  { id: "US", label: "Jungtinės Amerikos Valstijos" },
+  { id: "CA", label: "Kanada" },
+  { id: "AU", label: "Australija" },
+] as const;
+export type CountryId = (typeof COUNTRIES)[number]["id"];
+
+export function productCategoryLabel(id: string): string {
+  return PRODUCT_CATEGORIES.find((c) => c.id === id)?.label ?? "Kita";
+}
+export function conditionLabel(id: string): string {
+  return CONDITIONS.find((c) => c.id === id)?.label ?? id;
+}
+export function originLabel(id: string): string {
+  return PRODUCT_ORIGINS.find((o) => o.id === id)?.label ?? id;
+}
+export function countryLabel(id: string): string {
+  return COUNTRIES.find((c) => c.id === id)?.label ?? id;
+}

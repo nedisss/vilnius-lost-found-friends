@@ -7,6 +7,13 @@ import teddy from "@/assets/demo/teddy.asset.json";
 import umbrella from "@/assets/demo/umbrella.asset.json";
 import wallet from "@/assets/demo/wallet.asset.json";
 
+import armchair from "@/assets/market/armchair.asset.json";
+import balanceBike from "@/assets/market/balance-bike.asset.json";
+import bike from "@/assets/market/bike.asset.json";
+import books from "@/assets/market/books.asset.json";
+import camera from "@/assets/market/camera.asset.json";
+import jacket from "@/assets/market/jacket.asset.json";
+
 import type { AppState, Listing, ListingPrivate } from "./types";
 
 /** Stand-in for the signed-in user until real accounts exist. */
@@ -370,4 +377,174 @@ export const DEMO_STATE: AppState = {
       resolved: false,
     },
   ],
+  // ---- International returns (demo) ----
+  shippingRequests: [
+    {
+      id: "s-kuprine",
+      listingId: "f-kuprine",
+      requesterId: CURRENT_USER_ID,
+      destinationCountry: "DE",
+      note: "Kuprinėje yra nešiojamas kompiuteris – prašau supakuoti atsargiai.",
+      status: "requested",
+      createdAt: "2026-12-22T08:10:00.000Z",
+      events: [{ at: "2026-12-22T08:10:00.000Z", label: "Užklausa pateikta" }],
+    },
+  ],
+  shippingPrivate: [
+    {
+      requestId: "s-kuprine",
+      recipientName: "Demo naudotojas",
+      addressLine: "Musterstraße 12",
+      city: "Berlin",
+      postalCode: "10115",
+      email: "demo@example.com",
+      phone: "+49 30 0000001",
+    },
+  ],
+  conversations: [
+    { id: "c-kuprine", kind: "return", refId: "s-kuprine", participantIds: [CURRENT_USER_ID, "u-tomas"], createdAt: "2026-12-22T08:10:00.000Z" },
+    { id: "c-fotoaparatas", kind: "market", refId: "t-fotoaparatas", participantIds: [CURRENT_USER_ID, "s-karolis"], createdAt: "2026-12-21T17:00:00.000Z" },
+  ],
+  chatMessages: [
+    {
+      id: "cm-1",
+      conversationId: "c-kuprine",
+      senderId: CURRENT_USER_ID,
+      body: "Sveiki! Tai mano kuprinė – viduje pilkas kompiuteris su lipduku ant dangčio. Jau išvykau iš Lietuvos, ar galėtumėte ją išsiųsti?",
+      createdAt: "2026-12-22T08:11:00.000Z",
+    },
+    {
+      id: "cm-2",
+      conversationId: "c-kuprine",
+      senderId: "u-tomas",
+      body: "Sveiki, lipdukas sutampa. Galiu supakuoti ir perduoti kurjeriui, kai tik bus aišku, kuris kurjeris ją paims.",
+      createdAt: "2026-12-22T09:02:00.000Z",
+    },
+    {
+      id: "cm-3",
+      conversationId: "c-fotoaparatas",
+      senderId: CURRENT_USER_ID,
+      body: "Laba diena, ar fotoaparato užraktas veikia visais greičiais?",
+      createdAt: "2026-12-21T17:00:00.000Z",
+    },
+    {
+      id: "cm-4",
+      conversationId: "c-fotoaparatas",
+      senderId: "s-karolis",
+      body: "Laba diena! Taip, neseniai tikrintas, visi greičiai veikia. Galite apžiūrėti prieš pirkdami.",
+      createdAt: "2026-12-21T18:20:00.000Z",
+    },
+  ],
+
+  // ---- Second-hand marketplace (demo). Sellers and products are invented. ----
+  sellers: [
+    { id: CURRENT_USER_ID, displayName: "Demo naudotojas", district: "naujamiestis", about: "Tai jūsų demonstracinis pardavėjo profilis.", joinedAt: "2026-12-01" },
+    { id: "s-vaiva", displayName: "Vaiva", district: "zverynas", about: "Parduodu namų daiktus ir baldus, kurių nebereikia po persikraustymo.", joinedAt: "2026-10-04" },
+    { id: "s-karolis", displayName: "Karolis", district: "senamiestis", about: "Mėgstu seną fototechniką ir knygas. Viską galima apžiūrėti prieš perkant.", joinedAt: "2026-09-12" },
+    { id: "s-ugne", displayName: "Ugnė", district: "pilaite", about: "Vaikų daiktai ir drabužiai, iš kurių jau išaugome.", joinedAt: "2026-11-20" },
+  ],
+  products: [
+    {
+      id: "t-dviratis",
+      sellerId: "s-vaiva",
+      title: "Miesto dviratis su krepšiu",
+      description: "Tamsiai žalias miesto dviratis su priekiniu krepšiu, 3 pavaros. Važiuotas kelis sezonus, padangos geros, yra keli įbrėžimai ant rėmo.",
+      priceCents: 12000,
+      category: "sportas",
+      condition: "gera",
+      district: "zverynas",
+      photos: [bike.url],
+      status: "approved",
+      createdAt: "2026-12-21T10:00:00.000Z",
+    },
+    {
+      id: "t-fotelis",
+      sellerId: "s-vaiva",
+      title: "Medinis fotelis su pagalvėlėmis",
+      description: "Tvirtas medinis fotelis su garstyčių spalvos pagalvėlėmis. Užvalkalai nuimami ir skalbiami. Parduodu, nes netelpa naujame bute.",
+      priceCents: 8500,
+      category: "baldai",
+      condition: "gera",
+      district: "zverynas",
+      photos: [armchair.url],
+      status: "approved",
+      createdAt: "2026-12-20T15:30:00.000Z",
+    },
+    {
+      id: "t-fotoaparatas",
+      sellerId: "s-karolis",
+      title: "Juostinis fotoaparatas su dirželiu",
+      description: "Veikiantis 35 mm juostinis fotoaparatas su odiniu dirželiu. Užraktas ir ekspozicijos matuoklis tikrinti, objektyvas švarus.",
+      priceCents: 9500,
+      category: "elektronika",
+      condition: "naudota",
+      district: "senamiestis",
+      photos: [camera.url],
+      status: "approved",
+      createdAt: "2026-12-19T12:00:00.000Z",
+    },
+    {
+      id: "t-knygos",
+      sellerId: "s-karolis",
+      title: "Knygų rinkinys kietais viršeliais",
+      description: "Aštuonios grožinės literatūros knygos kietais viršeliais. Skaitytos atsargiai, be užrašų. Parduodu tik visas kartu.",
+      priceCents: 2450,
+      category: "knygos",
+      condition: "kaip-nauja",
+      district: "senamiestis",
+      photos: [books.url],
+      status: "approved",
+      createdAt: "2026-12-18T09:00:00.000Z",
+    },
+    {
+      id: "t-striuke",
+      sellerId: "s-ugne",
+      title: "Žieminė pūsta striukė, M dydis",
+      description: "Tamsiai mėlyna žieminė striukė, M dydis. Dėvėta vieną sezoną, užtrauktukai tvarkingi, be dėmių.",
+      priceCents: 3500,
+      category: "drabuziai",
+      condition: "kaip-nauja",
+      district: "pilaite",
+      photos: [jacket.url],
+      status: "approved",
+      createdAt: "2026-12-22T07:30:00.000Z",
+    },
+    {
+      id: "t-balansinis",
+      sellerId: "s-ugne",
+      title: "Medinis balansinis dviratukas",
+      description: "Medinis balansinis dviratukas 2–4 metų vaikui, raudonos rankenos. Sėdynės aukštis reguliuojamas.",
+      priceCents: 2800,
+      category: "vaikams",
+      condition: "gera",
+      district: "pilaite",
+      photos: [balanceBike.url],
+      status: "approved",
+      createdAt: "2026-12-17T14:00:00.000Z",
+    },
+    {
+      id: "t-laikrodis",
+      sellerId: "s-karolis",
+      title: "Rankinis laikrodis iš radinių aukciono",
+      description: "Mechaninis rankinis laikrodis plieniniu korpusu. Įsigytas viešame radinių aukcione, veikia tiksliai.",
+      priceCents: 6000,
+      category: "kita",
+      condition: "naudota",
+      district: "senamiestis",
+      photos: [],
+      status: "pending",
+      createdAt: "2026-12-22T16:00:00.000Z",
+    },
+  ],
+  productPrivate: [
+    { productId: "t-dviratis", origin: "own" },
+    { productId: "t-fotelis", origin: "own" },
+    { productId: "t-fotoaparatas", origin: "own" },
+    { productId: "t-knygos", origin: "own" },
+    { productId: "t-striuke", origin: "own" },
+    { productId: "t-balansinis", origin: "own" },
+    { productId: "t-laikrodis", origin: "found_legal", ownershipProof: "Radinių aukciono pirkimo kvitas (demonstracinis pavyzdys)" },
+  ],
+  orders: [],
+  orderPrivate: [],
 };

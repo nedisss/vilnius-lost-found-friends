@@ -13,8 +13,13 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AtitikmenysRouteImport } from './routes/atitikmenys'
 import { Route as NaujasRouteImport } from './routes/naujas'
+import { Route as SiuntimasIndexRouteImport } from './routes/siuntimas.index'
+import { Route as SiuntimasIdRouteImport } from './routes/siuntimas.$id'
+import { Route as SiuntimasNaujasRouteImport } from './routes/siuntimas.naujas'
 import { Route as SkelbimaiIndexRouteImport } from './routes/skelbimai.index'
 import { Route as SkelbimaiIdRouteImport } from './routes/skelbimai.$id'
+import { Route as ZinutesIndexRouteImport } from './routes/zinutes.index'
+import { Route as ZinutesIdRouteImport } from './routes/zinutes.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -36,6 +41,21 @@ const NaujasRoute = NaujasRouteImport.update({
   path: '/naujas',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SiuntimasIndexRoute = SiuntimasIndexRouteImport.update({
+  id: '/siuntimas/',
+  path: '/siuntimas/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SiuntimasIdRoute = SiuntimasIdRouteImport.update({
+  id: '/siuntimas/$id',
+  path: '/siuntimas/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SiuntimasNaujasRoute = SiuntimasNaujasRouteImport.update({
+  id: '/siuntimas/naujas',
+  path: '/siuntimas/naujas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SkelbimaiIndexRoute = SkelbimaiIndexRouteImport.update({
   id: '/skelbimai/',
   path: '/skelbimai/',
@@ -46,22 +66,42 @@ const SkelbimaiIdRoute = SkelbimaiIdRouteImport.update({
   path: '/skelbimai/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ZinutesIndexRoute = ZinutesIndexRouteImport.update({
+  id: '/zinutes/',
+  path: '/zinutes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ZinutesIdRoute = ZinutesIdRouteImport.update({
+  id: '/zinutes/$id',
+  path: '/zinutes/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/atitikmenys': typeof AtitikmenysRoute
   '/naujas': typeof NaujasRoute
+  '/siuntimas/$id': typeof SiuntimasIdRoute
+  '/siuntimas/naujas': typeof SiuntimasNaujasRoute
   '/skelbimai/$id': typeof SkelbimaiIdRoute
+  '/zinutes/$id': typeof ZinutesIdRoute
+  '/siuntimas/': typeof SiuntimasIndexRoute
   '/skelbimai/': typeof SkelbimaiIndexRoute
+  '/zinutes/': typeof ZinutesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/atitikmenys': typeof AtitikmenysRoute
   '/naujas': typeof NaujasRoute
+  '/siuntimas/$id': typeof SiuntimasIdRoute
+  '/siuntimas/naujas': typeof SiuntimasNaujasRoute
   '/skelbimai/$id': typeof SkelbimaiIdRoute
+  '/zinutes/$id': typeof ZinutesIdRoute
+  '/siuntimas': typeof SiuntimasIndexRoute
   '/skelbimai': typeof SkelbimaiIndexRoute
+  '/zinutes': typeof ZinutesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -69,8 +109,13 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/atitikmenys': typeof AtitikmenysRoute
   '/naujas': typeof NaujasRoute
+  '/siuntimas/$id': typeof SiuntimasIdRoute
+  '/siuntimas/naujas': typeof SiuntimasNaujasRoute
   '/skelbimai/$id': typeof SkelbimaiIdRoute
+  '/zinutes/$id': typeof ZinutesIdRoute
+  '/siuntimas/': typeof SiuntimasIndexRoute
   '/skelbimai/': typeof SkelbimaiIndexRoute
+  '/zinutes/': typeof ZinutesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -79,24 +124,39 @@ export interface FileRouteTypes {
     | '/admin'
     | '/atitikmenys'
     | '/naujas'
+    | '/siuntimas/$id'
+    | '/siuntimas/naujas'
     | '/skelbimai/$id'
+    | '/zinutes/$id'
+    | '/siuntimas/'
     | '/skelbimai/'
+    | '/zinutes/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/admin'
     | '/atitikmenys'
     | '/naujas'
+    | '/siuntimas/$id'
+    | '/siuntimas/naujas'
     | '/skelbimai/$id'
+    | '/zinutes/$id'
+    | '/siuntimas'
     | '/skelbimai'
+    | '/zinutes'
   id:
     | '__root__'
     | '/'
     | '/admin'
     | '/atitikmenys'
     | '/naujas'
+    | '/siuntimas/$id'
+    | '/siuntimas/naujas'
     | '/skelbimai/$id'
+    | '/zinutes/$id'
+    | '/siuntimas/'
     | '/skelbimai/'
+    | '/zinutes/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -104,8 +164,13 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   AtitikmenysRoute: typeof AtitikmenysRoute
   NaujasRoute: typeof NaujasRoute
+  SiuntimasIdRoute: typeof SiuntimasIdRoute
+  SiuntimasNaujasRoute: typeof SiuntimasNaujasRoute
   SkelbimaiIdRoute: typeof SkelbimaiIdRoute
+  ZinutesIdRoute: typeof ZinutesIdRoute
+  SiuntimasIndexRoute: typeof SiuntimasIndexRoute
   SkelbimaiIndexRoute: typeof SkelbimaiIndexRoute
+  ZinutesIndexRoute: typeof ZinutesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -138,6 +203,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NaujasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/siuntimas/': {
+      id: '/siuntimas/'
+      path: '/siuntimas'
+      fullPath: '/siuntimas/'
+      preLoaderRoute: typeof SiuntimasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/siuntimas/$id': {
+      id: '/siuntimas/$id'
+      path: '/siuntimas/$id'
+      fullPath: '/siuntimas/$id'
+      preLoaderRoute: typeof SiuntimasIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/siuntimas/naujas': {
+      id: '/siuntimas/naujas'
+      path: '/siuntimas/naujas'
+      fullPath: '/siuntimas/naujas'
+      preLoaderRoute: typeof SiuntimasNaujasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/skelbimai/': {
       id: '/skelbimai/'
       path: '/skelbimai'
@@ -152,6 +238,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SkelbimaiIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/zinutes/': {
+      id: '/zinutes/'
+      path: '/zinutes'
+      fullPath: '/zinutes/'
+      preLoaderRoute: typeof ZinutesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/zinutes/$id': {
+      id: '/zinutes/$id'
+      path: '/zinutes/$id'
+      fullPath: '/zinutes/$id'
+      preLoaderRoute: typeof ZinutesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -160,8 +260,13 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   AtitikmenysRoute: AtitikmenysRoute,
   NaujasRoute: NaujasRoute,
+  SiuntimasIdRoute: SiuntimasIdRoute,
+  SiuntimasNaujasRoute: SiuntimasNaujasRoute,
   SkelbimaiIdRoute: SkelbimaiIdRoute,
+  ZinutesIdRoute: ZinutesIdRoute,
+  SiuntimasIndexRoute: SiuntimasIndexRoute,
   SkelbimaiIndexRoute: SkelbimaiIndexRoute,
+  ZinutesIndexRoute: ZinutesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
